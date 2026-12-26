@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the scaling factor and the constant polynomial both equal one.",
+      "clause": "scaled",
+      "conclusion": "The recurrence implementation denotes the same sequence as the source expression at every index.",
+      "definitions": "The scaled definition is evaluated at one half and multiplied by two to the row index.",
+      "dependencies": "The polynomial base rows and the two recurrence coefficients identify the sequence uniquely by induction.",
+      "hypotheses": "A322942 fixes the polynomial convention explicitly, with its recurrence starting at row three.",
+      "nonvacuity": "At index three the polynomial is x cubed plus three x squared plus five x plus three, giving 51 after scaling.",
+      "quantifiers": "One natural-indexed sequence is used uniformly for all indices in the prime assertion.",
+      "scope_and_credit": "The polynomial convention and the question are credited to Luschny in the original entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using the recurrence at index two would give 17 instead of the required 9.",
+      "clause": "start",
+      "conclusion": "The recurrence branch cannot replace any of the three initial values.",
+      "definitions": "The constructors zero, one and two produce the three respective values one, three and nine.",
+      "dependencies": "The first three example rows of A322942 supply all seeds used by both targets.",
+      "hypotheses": "The first three polynomial rows are the respective powers of one plus x.",
+      "nonvacuity": "Direct evaluation gives 2 times three halves equal to 3, and 4 times its square equal to 9.",
+      "quantifiers": "Exactly three initial indices are specified, and induction handles every later index.",
+      "scope_and_credit": "The source examples and Luschny's recurrence convention distinguish this from ordinary Jacobsthal numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first use, index three, the arguments are exactly two and one.",
+      "clause": "update",
+      "conclusion": "Rescaling produces coefficients three and eight on the corresponding terms.",
+      "definitions": "The function calls at n plus two and n plus one denote the immediately preceding two values.",
+      "dependencies": "Scale factors between rows are two and four, with no additional relation on the index.",
+      "hypotheses": "The earlier polynomial recurrence uses coefficients one plus x and two at this same start index.",
+      "nonvacuity": "Computing 3 times 9 plus 8 times 3 gives the listed first updated term 51.",
+      "quantifiers": "The pattern n plus three ranges exactly over the natural indices at least three.",
+      "scope_and_credit": "This adopts the mathematical recurrence printed at line 9 rather than the behavior of a specific software program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one fail primality; three is a prime and passes both exclusions.",
+      "clause": "index",
+      "conclusion": "Each permitted prime must have a squarefree corresponding term.",
+      "definitions": "Nat.Prime tests the index, whereas the sequence term is the input of Squarefree.",
+      "dependencies": "Mathlib's natural prime predicate applies without a separate positive-index hypothesis.",
+      "hypotheses": "No upper bound or restriction on factors of the term is added to primality of the index.",
+      "nonvacuity": "The first allowed index three has value 51, with the two distinct prime factors 3 and 17.",
+      "quantifiers": "Every natural prime is quantified with both explicit exclusions applied at the same index.",
+      "scope_and_credit": "Revision seven extends Luschny's initial greater-than-five formulation to include three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the term is nine; at five it is 1083, which is three times nineteen squared.",
+      "clause": "omit",
+      "conclusion": "These implications preserve the assertion at every prime other than the two exceptions.",
+      "definitions": "The two inequalities compare the index itself with 2 and 5.",
+      "dependencies": "The explicit list of exceptions comes from revision seven, retained in revision sixteen.",
+      "hypotheses": "An index is eligible only if it is prime, differs from two and differs from five.",
+      "nonvacuity": "Index three is retained, so neither implication renders the requested assertion vacuous.",
+      "quantifiers": "Both exclusions apply to the single quantified prime index at once.",
+      "scope_and_credit": "The source asks about these two excluded indices, without restricting the primes that may divide a term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permitted value fifty-one at index three is squarefree; excluded one thousand eighty-three at index five is divisible by 19 squared.",
+      "clause": "property",
+      "conclusion": "An allowed prime whose term is divisible by a prime square would refute the exact target.",
+      "definitions": "Squarefree on natural numbers excludes squares of nonunits, equivalently squares of primes.",
+      "dependencies": "The standard Mathlib Squarefree predicate supplies precisely the needed arithmetic property.",
+      "hypotheses": "The recurrence gives positive output, so no interpretation at zero enters the question.",
+      "nonvacuity": "A finite table illustrates the property but imposes no bound on either type of prime.",
+      "quantifiers": "Squarefreeness enforces the absence of any repeated prime factor at every allowed index.",
+      "scope_and_credit": "The inventory credits Luschny for the open assertion and Greubel for computing a table.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c65c25d3b43358a92792cde18ddb7267565f65d97dd0ce78953d8a86b52244aa",
+  "repository": "lean4human/L4H-20261226-110824-F751-LuschnyJacobsthalSquarefree",
+  "reviewer_operation": "site-review-V4ka3CQ13ULPwmUohjoGLVfedzIztTm6xoSFNzU_w90",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lines 5–6 include every prime index besides 2 and 5. Exact evaluation gives the values nine, fifty-one and one thousand eighty-three at indices two, three and five. Three is included and 51 has prime factors 3 and 17 with exponent one. Revision two says p greater than 5, while revision seven changes the exclusions and thus includes 3. The question's exact natural-number Lean definition and both rendered statements agree. The definition, all three seeds, exact update range, prime quantification, two exclusions and squarefree predicate exhaust the source question.",
+  "source_digest": "dea826eaf069f40000f8c569c7ee8e55f8119d3d75ba0fa689dfabf8db9418c3",
+  "target_id": "proposition"
+}
