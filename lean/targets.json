@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-110824-F751-LuschnyJacobsthalSquarefree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d3beb759dc85465cd21b5c7e8b916e33955d0898a9134489f4fa657f372761f4",
+      "source": {
+        "revision": "d5b80a1d401ad0463312d9295e7cd6ad59d50e55",
+        "path": "README.md",
+        "sha256": "dea826eaf069f40000f8c569c7ee8e55f8119d3d75ba0fa689dfabf8db9418c3",
+        "authors": [
+          "Peter Luschny"
+        ],
+        "locator": "Peter Luschny, OEIS A323232, revision sixteen, lines 5 through 6, the question in the comment immediately after the definition.",
+        "prior_credit": "Peter Luschny posed the question and revised the range to include three. G. C. Greubel supplied the extended table."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every prime $p$ with $p\\ne2$ and $p\\ne5$, is the term $a(p)$ of Luschny’s scaled Jacobsthal sequence squarefree? Equivalently, does every such $p$ satisfy $q^2\\nmid a(p)$ for every prime $q$?",
+          "title": "Squarefree terms at prime indices in Luschny’s scaled Jacobsthal sequence",
+          "value": "The question tests every prime factor of the term at each allowed prime index. One repeated prime factor at one such index would settle it negatively."
+        },
+        "zh": {
+          "statement": "对每个满足 $p\\ne2$ 且 $p\\ne5$ 的素数 $p$，Luschny 的缩放雅各布斯塔尔数列中的 $a(p)$ 都无平方因子吗？换句话说，对每个这样的 $p$ 和任意素数 $q$，是否都有 $q^2\\nmid a(p)$？",
+          "title": "Luschny 的缩放雅各布斯塔尔数列在素数下标处的无平方因子问题",
+          "value": "问题要求检查每个允许的素数下标对应的项中所有素因子的重数。只要有一项含有重复素因子，就能给出否定回答。"
+        }
+      }
+    }
+  }
 }
