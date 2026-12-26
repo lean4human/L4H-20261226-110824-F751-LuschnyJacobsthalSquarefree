@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d3beb759dc85465cd21b5c7e8b916e33955d0898a9134489f4fa657f372761f4",
-      "source": {
-        "revision": "d5b80a1d401ad0463312d9295e7cd6ad59d50e55",
-        "path": "README.md",
-        "sha256": "dea826eaf069f40000f8c569c7ee8e55f8119d3d75ba0fa689dfabf8db9418c3",
-        "authors": [
-          "Peter Luschny"
-        ],
-        "locator": "Peter Luschny, OEIS A323232, revision sixteen, lines 5 through 6, the question in the comment immediately after the definition.",
-        "prior_credit": "Peter Luschny posed the question and revised the range to include three. G. C. Greubel supplied the extended table."
-      },
       "reading": {
         "en": {
           "statement": "For every prime $p$ with $p\\ne2$ and $p\\ne5$, is the term $a(p)$ of Luschny’s scaled Jacobsthal sequence squarefree? Equivalently, does every such $p$ satisfy $q^2\\nmid a(p)$ for every prime $q$?",
@@ -35,7 +23,43 @@
           "title": "Luschny 的缩放雅各布斯塔尔数列在素数下标处的无平方因子问题",
           "value": "问题要求检查每个允许的素数下标对应的项中所有素因子的重数。只要有一项含有重复素因子，就能给出否定回答。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Three is included. The exclusions concern the index only. A square divisor may come from any prime. No upper bound on either prime is imposed.",
+        "correspondence": {
+          "conclusion": "The term at every allowed prime index is squarefree.",
+          "correspondence": "The first three values come from scaling the first three polynomials of A322942 at one half. The next step uses twice three halves and four times two as coefficients. The pattern n plus three starts the recurrence at three. The predicate excludes divisibility by the square of any nonunit prime.",
+          "definitions": "A natural number sequence indexed from zero with three seeds and a second order recurrence starting at index three. The Jacobsthal polynomials follow the nonstandard convention specified by Luschny.",
+          "hypotheses": "Set $a(0)=1$, $a(1)=3$ and $a(2)=9$. For every integer $n\\ge3$ set $a(n)=3a(n-1)+8a(n-2)$. This is $2^nJ(n,1/2)$ in the convention of A322942, where $J(n,x)=(1+x)^n$ for $0\\le n\\le2$ and $J(n,x)=(1+x)J(n-1,x)+2J(n-2,x)$ for $n\\ge3$.",
+          "reviewer": "site-review-V4ka3CQ13ULPwmUohjoGLVfedzIztTm6xoSFNzU_w90",
+          "scope": "Three is included. The exclusions concern the index only. A square divisor may come from any prime. No upper bound on either prime is imposed.",
+          "source_statement": "For every prime $p$ with $p\\ne2$ and $p\\ne5$, is the term $a(p)$ of Luschny’s scaled Jacobsthal sequence squarefree? Equivalently, does every such $p$ satisfy $q^2\\nmid a(p)$ for every prime $q$?"
+        },
+        "dependencies": "Natural number recursion, primality and the squarefree predicate for natural numbers.",
+        "domains": "A natural number sequence indexed from zero with three seeds and a second order recurrence starting at index three. The Jacobsthal polynomials follow the nonstandard convention specified by Luschny.",
+        "evidence": {
+          "audit_sha256": "30e439cbdfbbc50e69b5f19082193c05ee7b8a3a49bd435976058ca4ec400368",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c65c25d3b43358a92792cde18ddb7267565f65d97dd0ce78953d8a86b52244aa"
+        },
+        "nonvacuity": "Three is an allowed prime index and gives fifty one. The excluded indices two and five produce actual repeated factors.",
+        "preparer": "site-publication-d5b80a1d401ad0463312d9295e7cd6ad59d50e55",
+        "reviewer": "site-review-V4ka3CQ13ULPwmUohjoGLVfedzIztTm6xoSFNzU_w90",
+        "source_sha256": "dea826eaf069f40000f8c569c7ee8e55f8119d3d75ba0fa689dfabf8db9418c3",
+        "target_digest": "d3beb759dc85465cd21b5c7e8b916e33955d0898a9134489f4fa657f372761f4"
+      },
+      "source": {
+        "authors": [
+          "Peter Luschny"
+        ],
+        "locator": "Peter Luschny, OEIS A323232, revision sixteen, lines 5 through 6, the question in the comment immediately after the definition.",
+        "path": "README.md",
+        "prior_credit": "Peter Luschny posed the question and revised the range to include three. G. C. Greubel supplied the extended table.",
+        "revision": "d5b80a1d401ad0463312d9295e7cd6ad59d50e55",
+        "sha256": "dea826eaf069f40000f8c569c7ee8e55f8119d3d75ba0fa689dfabf8db9418c3"
+      },
+      "state": "ready",
+      "target_digest": "d3beb759dc85465cd21b5c7e8b916e33955d0898a9134489f4fa657f372761f4"
     }
   }
 }
